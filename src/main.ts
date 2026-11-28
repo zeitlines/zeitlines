@@ -14,7 +14,6 @@ import './styles/app.css';
 // browser entry says where a plugin's view lives — see ./pluginHost/builtInViews.ts
 // for why the descriptor must not.
 import './pluginHost/builtInViews';
-import { startAnalytics } from './analytics';
 import type { BuiltConfig } from './types';
 import { initLocale, t } from './i18n';
 import {
@@ -425,12 +424,6 @@ async function bootstrap() {
   ]);
   state.config = cfg;
   state.currentUser = currentUser;
-
-  // Analytics last among the loads, and un-awaited: they may never hold up a
-  // timeline, and the visitor they identify (`currentUser`) is already known
-  // here. A build without the OpenPanel variables makes this a no-op (see
-  // src/analytics.ts).
-  startAnalytics(currentUser);
 
   // Now with all three sources: this person's stored choice, the deployment's
   // answer for somebody who never chose, and the product default underneath.

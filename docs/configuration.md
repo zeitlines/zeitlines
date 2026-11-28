@@ -22,8 +22,6 @@ variables are resolved through the cascade described in
 | `TIMELINES_LOCAL_ROOT` | Root directory for local sources. Defaults to `data/` and accepts an absolute path with leading `~` expansion. |
 | `TIMELINES_LOCAL_READONLY` | Set to `1` or `true` to refuse writes to every local source. The repository enforces the refusal. |
 | `VITE_JIRA_BASE_URL` | Public JIRA base URL used for browse links. An empty value renders issue keys as text. |
-| `VITE_OPENPANEL_CLIENT_ID` / `VITE_OPENPANEL_URL` | OpenPanel project client id and collector API URL. Opt-in product analytics (`src/analytics.ts`): with either unset, nothing loads and nothing reports. |
-| `VITE_OPENPANEL_HOSTS` | Comma-separated exact hostnames allowed to report analytics. The canonical production host(s) of this deploy; localhost and preview hosts stay out even when the id above is set. |
 | `AUTH_REQUIRED` | `true` enables the Google sign-in gate — on the Netlify edge functions and on `npm start`. The self-hosted gate needs `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `AUTH_SECRET` beside it. |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Google OAuth client (web application type) for the sign-in gate, both runtimes. |
 | `AUTH_SECRET` | Random 32+ byte string signing the session cookies, both runtimes. |
