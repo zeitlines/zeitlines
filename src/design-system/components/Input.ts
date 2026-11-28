@@ -33,10 +33,12 @@ export type TextInputOptions = CommonOptions & {
   type?: 'text' | 'date' | 'number' | 'search' | 'url' | 'email';
   /** Strips the border and background: the input inside a ChipBox. */
   bare?: boolean;
+  /** Monospace and compact type for tokens, IDs, links, and raw values. */
+  mono?: boolean;
 };
 
 export function TextInput(options: TextInputOptions = {}): HTMLInputElement {
-  const { type = 'text', bare, block = true, invalid, className, attrs, on: listeners, ...rest } = options;
+  const { type = 'text', bare, mono, block = true, invalid, className, attrs, on: listeners, ...rest } = options;
   const node = el('input', {
     type,
     class: classes('ds-Input', className),
@@ -48,7 +50,7 @@ export function TextInput(options: TextInputOptions = {}): HTMLInputElement {
     readonly: rest.readonly,
     required: rest.required,
     'aria-invalid': invalid ? 'true' : undefined,
-    ...data({ bare, block }),
+    ...data({ bare, mono, block }),
     ...attrs,
   });
   on(node, listeners);

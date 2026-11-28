@@ -453,7 +453,7 @@ export function tagPillsHtml(tags?: string[]): string {
   // The `Tag` component sets `title` from the label, which is what keeps the tag
   // name reachable on hover once the pill collapses to a bare dot in the dense
   // (zoomed-out) view.
-  return htmlAll(tags.map((tag) => Tag({ label: tag, color: tagColor(tag) })));
+  return htmlAll(tags.map((tag) => Tag({ label: tag, color: tagColor(tag), size: 'sm' })));
 }
 
 // Faint full-height tint per phase, rendered behind the items so you can read

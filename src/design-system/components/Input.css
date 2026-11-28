@@ -10,6 +10,11 @@
   padding: var(--space-xs) var(--space-sm);
 }
 
+.ds-Input[data-mono] {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
 .ds-Input[data-block] {
   width: 100%;
 }
@@ -59,10 +64,6 @@
 .ds-TextArea {
   resize: vertical;
   line-height: var(--leading-snug);
-}
-
-.ds-TextArea[data-mono] {
-  font-family: var(--font-mono);
 }
 
 /* ---- Select --------------------------------------------------------------- */
