@@ -22,6 +22,11 @@ export type CspInput = {
   pluginOrigins?: string[];
   /** The JIRA base URL, when the issue picker is wired up. */
   jiraUrl?: string;
+  /** The OpenPanel collector the browser reports analytics to, when the build
+   * carries one (see src/analytics.ts). An operator-asked-for widening like
+   * the others: the app ships closed, and this is what opting in to analytics
+   * opens — one origin, POST only, no script. */
+  openpanelUrl?: string;
 };
 
 /** An origin from a URL, or null when it is not one. Never throws. */
@@ -60,12 +65,14 @@ export function buildCsp(input: CspInput = {}): string {
   const plugins = uniq((input.pluginOrigins ?? []).map((o) => originOf(o)));
   const supabase = originOf(input.supabaseUrl);
   const jira = originOf(input.jiraUrl);
+  const openpanel = originOf(input.openpanelUrl);
 
   const connect = uniq([
     "'self'",
     supabase,
     supabase ? socketOrigin(supabase) : null,
     jira,
+    openpanel,
     ...plugins,
   ]);
 

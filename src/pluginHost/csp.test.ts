@@ -69,6 +69,14 @@ describe('buildCsp: what an operator can widen', () => {
     assert.ok(!directive(policy, 'script-src').includes('atlassian'));
   });
 
+  test('the analytics collector is allowed to be talked to but not to ship code', () => {
+    const policy = buildCsp({ openpanelUrl: 'https://analytics.example.com/api' });
+    assert.match(directive(policy, 'connect-src'), /https:\/\/analytics\.example\.com/);
+    // The SDK is bundled, never loaded from the collector — so the origin opens
+    // a POST destination and nothing wider.
+    assert.ok(!directive(policy, 'script-src').includes('analytics.example.com'));
+  });
+
   test('duplicates collapse rather than repeating in the header', () => {
     const policy = buildCsp({
       supabaseUrl: 'https://abc.supabase.co',

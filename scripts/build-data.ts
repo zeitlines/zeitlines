@@ -204,15 +204,17 @@ async function vendoredPluginStatuses(): Promise<unknown[]> {
  * policy is arguably the right cost: you want that change reviewed and shipped,
  * not flipped live.
  *
- * Two of the values come from the build's own environment because they already
+ * Three of the values come from the build's own environment because they already
  * do: `VITE_SUPABASE_URL` is what the client opens its realtime socket to, and a
  * `connect-src` that omitted it would break live updates in a way that looks like
- * a broken database.
+ * a broken database; `VITE_JIRA_BASE_URL` and `VITE_OPENPANEL_URL` are the two
+ * other origins the bundled client talks to when a deploy wires them up.
  */
 async function writeHeaders(): Promise<void> {
   const policy = buildCsp({
     supabaseUrl: envValue('VITE_SUPABASE_URL') || undefined,
     jiraUrl: envValue('VITE_JIRA_BASE_URL') || undefined,
+    openpanelUrl: envValue('VITE_OPENPANEL_URL') || undefined,
     pluginOrigins: parseOrigins(envValue('PLUGIN_ALLOWED_ORIGINS')),
   });
   const body = ['/*', `  Content-Security-Policy: ${policy}`, '  X-Content-Type-Options: nosniff', '  Referrer-Policy: same-origin', ''].join('\n');

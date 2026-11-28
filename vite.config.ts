@@ -316,6 +316,7 @@ function timelinesApi(): Plugin {
 const CSP = buildCsp({
   supabaseUrl: envValue('VITE_SUPABASE_URL') || undefined,
   jiraUrl: envValue('VITE_JIRA_BASE_URL') || undefined,
+  openpanelUrl: envValue('VITE_OPENPANEL_URL') || undefined,
   pluginOrigins: parseOrigins(envValue('PLUGIN_ALLOWED_ORIGINS')),
 });
 
