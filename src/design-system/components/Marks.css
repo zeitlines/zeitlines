@@ -57,13 +57,17 @@
   margin-right: var(--space-2xs);
   padding: 0 var(--space-2xs);
   border-radius: 3px;
-  font-size: var(--text-2xs);
+  font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
   line-height: 1.5;
   color: var(--surface);
   background: var(--ds-tag-color, var(--fg-muted));
   vertical-align: 1px;
   white-space: nowrap;
+}
+
+.ds-Tag[data-size='sm'] {
+  font-size: var(--text-2xs);
 }
 
 /* Zoomed out, the pill's text is more clutter than signal, so it collapses to

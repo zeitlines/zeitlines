@@ -91,6 +91,8 @@ export function Dot(options: DotOptions = {}): HTMLSpanElement {
 export type TagOptions = {
   label: string;
   color?: string;
+  /** Smaller type for pills subordinate to surrounding labels. */
+  size?: 'sm';
   /** Collapses to its dot. The timeline sets this when zoomed out. */
   compact?: boolean;
   className?: string;
@@ -99,14 +101,14 @@ export type TagOptions = {
 
 /** The coloured pill before an item's title. */
 export function Tag(options: TagOptions): HTMLSpanElement {
-  const { label, color, compact, className, attrs } = options;
+  const { label, color, size, compact, className, attrs } = options;
   return el(
     'span',
     {
       class: classes('ds-Tag', className),
       style: color ? `--ds-tag-color:${color}` : undefined,
       title: label,
-      ...data({ compact }),
+      ...data({ size, compact }),
       ...attrs,
     },
     label,

@@ -49,8 +49,6 @@
 
 .member-invite-row .ds-Input {
   flex: 1;
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
 }
 
 /* The Callout above the list is a message about one action, not a page-wide

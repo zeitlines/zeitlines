@@ -279,6 +279,7 @@ const inputSection = section(
       specimen('readonly', TextInput({ value: 'aus der Quelle', readonly: true, block: false })),
       specimen('invalid', TextInput({ value: 'Ende vor Start', invalid: true, block: false })),
       specimen('disabled', TextInput({ value: 'gesperrt', disabled: true, block: false })),
+      specimen('mono', TextInput({ value: 'tok_01JABC', mono: true, block: false })),
     ),
     row(
       specimen(
@@ -345,6 +346,7 @@ const marksSection = section(
     row(
       specimen('Tag', Tag({ label: 'Infra', color: '#2f0d5b' })),
       specimen('Tag, andere Farbe', Tag({ label: 'Vertrieb', color: '#e8ac68' })),
+      specimen('Tag, klein', Tag({ label: 'Timeline', color: '#2f0d5b', size: 'sm' })),
       specimen('Tag, compact', Tag({ label: 'Infra', color: '#2f0d5b', compact: true })),
       specimen('Badge', Badge({ label: 'Eingeladen' })),
       specimen('Badge, accent', Badge({ label: 'Aktiv', tone: 'accent' })),
